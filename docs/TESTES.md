@@ -17,7 +17,7 @@ Faça estes testes depois de publicar. Marque cada um ✅.
 - [ ] 🤖 Tentar criar o 4º: aparece **"Limite de 3 usuários atingido"**.
 - [ ] Desativar um usuário: ele não consegue mais entrar. Depois disso já é possível criar outro.
 - [ ] 🤖 Entrar como **antonio.gv**: o menu tem Saída e Transferir, mas **não** tem Entrada, Inventário, Log, Usuários nem Configurações. Digitando o endereço, aparece 🔒.
-- [ ] 🤖 Entrar como **vinicius**: tem Log de atividades e estorna, mas **não** tem Usuários nem Configurações.
+- [ ] 🤖 Entrar como **vinicius**: estorna, mas **não** tem Movimentações, Log de atividades, Usuários nem Configurações.
 - [ ] O cargo do CEO não pode ser trocado.
 
 ## Produtos
@@ -81,7 +81,7 @@ Faça estes testes depois de publicar. Marque cada um ✅.
 - [ ] 🤖 Transferir: a origem é sempre o estoque atual; o botão "Sim, mover agora" só libera depois de marcar "Conferi".
 - [ ] 🤖 No FULL, o histórico mostra só movimentações do FULL.
 - [ ] 🤖 Estorno de transferência só aparece no estoque de destino.
-- [ ] 🤖 Log de atividades (CEO e gerente) mostra quem fez cada coisa, com o cargo, e filtra por usuário; o funcionário não vê o menu nem acessa pelo endereço.
+- [ ] 🤖 Log de atividades (só o CEO) mostra quem fez cada coisa, com o cargo, e filtra por usuário; gerente e funcionário não veem o menu nem acessam pelo endereço. Movimentações também é só do CEO.
 - [ ] 🤖 O CEO troca a senha de um estoque em Configurações: a antiga deixa de funcionar.
 
 ## Produtos reais (arquivo 06)

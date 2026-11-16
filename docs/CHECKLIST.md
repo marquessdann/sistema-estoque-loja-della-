@@ -68,7 +68,7 @@ Os testes automáticos rodaram do zero num banco limpo, depois da última mudan�
 
 | # | Pedido | Situação |
 |---|---|---|
-| 32 | Log de atividades só para quem administra, mostrando qual usuário fez cada mudança | ✅ CEO e gerente |
+| 32 | Log de atividades só para o CEO, mostrando qual usuário fez cada mudança | ✅ só o CEO |
 | 33 | **Daniel = CEO**, tem tudo | ✅ usuários, senhas dos estoques, lojas, configurações, excluir produto |
 | 34 | **Vinicius = Gerente**: pode autorizar, mas sem permissões de criador | ✅ estorna, cadastra, entrada, inventário, log; **não** mexe em usuários, senhas, lojas e configurações |
 | 35 | **Antonio = Funcionário** "que não tem nada": só trocar de estoque, transferir e dar baixa, sem cadastro de produto | ✅ e vê só os lançamentos dele |

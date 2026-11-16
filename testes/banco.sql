@@ -388,7 +388,7 @@ select pg_temp.checar('Funcionário vê só os próprios lançamentos',
 select pg_temp.como('op1@teste.com');
 select pg_temp.checar('Gerente vê os lançamentos de todos', (select count(*) from operacoes) > (select count(*) from operacoes where usuario_id = auth.uid()));
 
--- ===================== LOG DE ATIVIDADES (CEO e gerente) =====================
+-- ===================== LOG DE ATIVIDADES (só o CEO) =====================
 select pg_temp.como('admin@teste.com');
 select pg_temp.checar('CEO vê o log com quem fez cada mudança e o cargo',
   exists (select 1 from vw_log where usuario_nome = 'Funcionario Dois' and perfil = 'funcionario' and acao = 'Transferência')
@@ -397,9 +397,9 @@ select pg_temp.checar('Log mostra a plataforma Shopee', exists (select 1 from vw
 select pg_temp.checar('Log mostra a baixa com plataforma, pedido e cliente',
   exists (select 1 from vw_log where acao = 'Baixa (saída)' and detalhe like '%TikTok Shop%Pedido TT-5501%Cliente Maria Souza%NF 1234%'));
 select pg_temp.como('op1@teste.com');
-select pg_temp.checar('Gerente também vê o log', (select count(*) from vw_log) > 0);
+select pg_temp.checar('Gerente NÃO vê a auditoria (log é só do CEO)', (select count(*) from auditoria) = 0);
 select pg_temp.como('op2@teste.com');
-select pg_temp.checar('Funcionário NÃO vê o log de atividades', (select count(*) from vw_log) = 0);
+select pg_temp.checar('Funcionário NÃO vê a auditoria', (select count(*) from auditoria) = 0);
 
 -- ===================== PROVA DE ENVIO (QR + 3 fotos) =====================
 select pg_temp.como('op2@teste.com');

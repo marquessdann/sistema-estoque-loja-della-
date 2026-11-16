@@ -14,11 +14,11 @@ import type { Cargo, RegistroLog, Usuario } from '@/lib/tipos';
 
 const rotuloCargo = (c: string | null) => (c && c in CARGOS ? CARGOS[c as Cargo].rotulo : '');
 
-// Log de atividades: SÓ o CEO e o gerente veem. Mostra qual usuário fez cada mudança
+// Log de atividades: SÓ o CEO vê. Mostra qual usuário fez cada mudança
 // (lançamentos de estoque, cadastros, usuários, lojas e logins). O banco de dados
-// também só devolve estas linhas para o CEO e o gerente.
+// também só devolve estas linhas para o CEO.
 export default function Log() {
-  const { ehAdmin, versao } = useDados();
+  const { ehCeo, versao } = useDados();
   const [usuarios, setUsuarios] = useState<Usuario[]>([]);
   const [quem, setQuem] = useState('');
   const [tipo, setTipo] = useState<'' | 'estoque' | 'cadastro' | 'login'>('');
@@ -35,7 +35,7 @@ export default function Log() {
   }, []);
 
   useEffect(() => {
-    if (!ehAdmin) return;
+    if (!ehCeo) return;
     setLista(null);
     buscarTudo<RegistroLog>((ini, fim) => {
       let q = supabaseNavegador().from('vw_log').select('*').order('quando', { ascending: false });
@@ -52,9 +52,9 @@ export default function Log() {
         toast.error(mensagemErro(e));
         setLista([]);
       });
-  }, [ehAdmin, de, ate, quem, tipo, versao]);
+  }, [ehCeo, de, ate, quem, tipo, versao]);
 
-  if (!ehAdmin) return <SemPermissao texto="O log de atividades é exclusivo do CEO e do gerente." />;
+  if (!ehCeo) return <SemPermissao texto="O log de atividades é exclusivo do CEO." />;
 
   const colunas: Coluna<RegistroLog>[] = [
     { titulo: 'Quando', valor: (r) => dataHora(r.quando), largura: 17 },
@@ -66,7 +66,7 @@ export default function Log() {
 
   return (
     <div className="space-y-4">
-      <Titulo sub="Quem fez cada mudança no sistema: entradas, saídas, transferências, ajustes, estornos, cadastros e acessos. Só o CEO e o gerente veem esta tela.">
+      <Titulo sub="Quem fez cada mudança no sistema: entradas, saídas, transferências, ajustes, estornos, cadastros e acessos. Só o CEO vê esta tela.">
         Log de atividades
       </Titulo>
 

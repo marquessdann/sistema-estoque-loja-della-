@@ -51,7 +51,7 @@ const MENU: { href: string; rotulo: string; icone: typeof Package; perm?: Permis
   { href: '/notas', rotulo: 'Notas fiscais', icone: Receipt },
   { href: '/relatorios', rotulo: 'Relatórios', icone: ChartColumn, perm: 'relatorios' },
 ];
-// CEO e gerente veem o log; usuários e configurações são só do CEO
+// Log, usuários e configurações são só do CEO
 const MENU_GESTAO = [{ href: '/log', rotulo: 'Log de atividades', icone: ScrollText }];
 const MENU_CEO = [
   { href: '/usuarios', rotulo: 'Usuários', icone: Users },
@@ -66,15 +66,16 @@ const MENU_CELULAR: { href: string; rotulo: string; icone: typeof Package; perm?
 ];
 
 export function AppShell({ children }: { children: React.ReactNode }) {
-  const { carregando, erro, usuario, ehAdmin, ehCeo, pode, lojaAtual } = useDados();
+  const { carregando, erro, usuario, ehCeo, pode, lojaAtual } = useDados();
   const [trocarEstoque, setTrocarEstoque] = useState(false);
   const caminho = usePathname();
   const [menuAberto, setMenuAberto] = useState(false);
   const [trocarSenha, setTrocarSenha] = useState(false);
 
   const ativo = (href: string) => (href === '/' ? caminho === '/' : caminho.startsWith(href));
-  const permitidos = MENU.filter((m) => !m.perm || pode(m.perm));
-  const itens = [...permitidos, ...(ehAdmin ? MENU_GESTAO : []), ...(ehCeo ? MENU_CEO : [])];
+  // Movimentações e Log de atividades são exclusivos do CEO (decisão do CEO)
+  const permitidos = MENU.filter((m) => (!m.perm || pode(m.perm)) && !(m.href === '/movimentacoes' && !ehCeo));
+  const itens = [...permitidos, ...(ehCeo ? MENU_GESTAO : []), ...(ehCeo ? MENU_CEO : [])];
 
   async function sair() {
     await supabaseNavegador().auth.signOut();
@@ -204,7 +205,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
       {/* Barra inferior com botões grandes (celular) */}
       <nav className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-6 border-t border-borda bg-painel/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden">
-        {MENU_CELULAR.filter((m) => !m.perm || pode(m.perm)).map(({ href, rotulo, icone: Icone }) => (
+        {MENU_CELULAR.filter((m) => (!m.perm || pode(m.perm)) && !(m.href === '/movimentacoes' && !ehCeo)).map(({ href, rotulo, icone: Icone }) => (
           <Link
             key={href}
             href={href}

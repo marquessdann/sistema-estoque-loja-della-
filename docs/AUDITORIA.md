@@ -204,8 +204,9 @@ Legenda: ✅ Funcionando · 🔒 Bloqueado corretamente · ⚠️ Pendente/melho
 | Entrada, inventário | SIM | SIM | NÃO |
 | Cadastrar / editar produtos e kits, categorias, importar, inativar | SIM | SIM | NÃO (só consulta) |
 | Estornar (autorizar correções) | SIM | SIM | NÃO |
-| Ver lançamentos de todos, relatórios | SIM | SIM | NÃO (vê só os dele) |
-| **Log de atividades** | SIM | SIM | NÃO |
+| Relatórios (lançamentos de todos) | SIM | SIM | NÃO (vê só os dele) |
+| **Movimentações (livro-razão, tela)** | SIM | NÃO | NÃO |
+| **Log de atividades** | SIM | NÃO | NÃO |
 | Usuários, lojas, senhas dos estoques, configurações, excluir produto, excluir categoria | SIM | NÃO | NÃO |
 | Apagar ou alterar histórico, alterar saldo direto | NÃO (ninguém) | NÃO (ninguém) | NÃO (ninguém) |
 
