@@ -44,6 +44,7 @@ export default function Envios() {
   const [fila, setFila] = useState<Envio[]>([]);
   const [versao, setVersao] = useState(0);
   const feitos = useRef(new Set<string>());
+  const recemFeito = useRef<string | null>(null); // etiqueta que acabou de ser fotografada
   const ml = useRef(false);
 
   const podeUsar = pode('saida');
@@ -79,11 +80,17 @@ export default function Envios() {
         const lido = video.current ? await ler(video.current) : null;
         if (lido && vivo) {
           const c = codigoDaEtiqueta(lido);
-          ml.current = lido.trim().startsWith('{');
-          navigator.vibrate?.(80);
-          if (feitos.current.has(c)) setRepetido(c);
-          else setCodigo(c);
-          break;
+          // A etiqueta recém-fotografada costuma continuar na frente da câmera.
+          // Ignoramos ela até aparecer uma etiqueta DIFERENTE, para não reabrir o
+          // pedido anterior e acabar ligando as fotos do próximo pacote ao código errado.
+          if (c !== recemFeito.current) {
+            recemFeito.current = null;
+            ml.current = lido.trim().startsWith('{');
+            navigator.vibrate?.(80);
+            if (feitos.current.has(c)) setRepetido(c);
+            else setCodigo(c);
+            break;
+          }
         }
         await new Promise((r) => setTimeout(r, 150));
       }
@@ -129,6 +136,7 @@ export default function Envios() {
       } else {
         const item: Envio = { chave: novaChave(), codigo, fotos: novas, caminhos: [null, null, null], ml: ml.current, status: 'enviando' };
         feitos.current.add(codigo);
+        recemFeito.current = codigo; // não reler esta mesma etiqueta logo em seguida
         setFila((f) => [item, ...f]);
         enviar(item);
         limparPedido();
