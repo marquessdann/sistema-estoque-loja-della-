@@ -97,9 +97,10 @@ export const disponivelNaLoja = (p: Produto, lojaId: number) => estoqueNaLoja(p,
 export const saldoTotal = (p: Produto, lojaIds?: number[]) =>
   p.estoques.filter((e) => !lojaIds || lojaIds.includes(e.loja_id)).reduce((s, e) => s + e.saldo, 0);
 
+// Estoque baixo = produto com 10 unidades ou menos (o mínimo é 10 para todos).
 export const abaixoDoMinimo = (p: Produto, lojaId: number) => {
   const e = estoqueNaLoja(p, lojaId);
-  return e.estoque_minimo > 0 && e.saldo < e.estoque_minimo;
+  return e.estoque_minimo > 0 && e.saldo <= e.estoque_minimo;
 };
 
 // Texto sem acento e minúsculo, para busca
