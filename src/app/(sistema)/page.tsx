@@ -37,11 +37,13 @@ export default function Painel() {
     return v;
   }, [ativos, lojas]);
 
-  // Produtos com estoque baixo (10 ou menos) — cada produto, em cada loja onde está baixo
+  // Produtos com estoque baixo (10 ou menos) — só do DELLA ESTOQUE (o Full é
+  // gerenciado pelo Mercado Livre, então não entra aqui).
   const baixos = useMemo(() => {
+    const estoquePrincipal = lojas.filter((l) => !/full/i.test(l.nome));
     const out: { produto: (typeof ativos)[number]; loja: (typeof lojas)[number]; saldo: number }[] = [];
     for (const p of ativos) {
-      for (const l of lojas) {
+      for (const l of estoquePrincipal) {
         if (abaixoDoMinimo(p, l.id)) out.push({ produto: p, loja: l, saldo: estoqueNaLoja(p, l.id).saldo });
       }
     }
@@ -68,9 +70,9 @@ export default function Painel() {
           <div className="text-xs text-suave">10 unidades ou menos</div>
         </div>
         <div className="cartao border-t-4 border-t-dourado">
-          <div className="text-xs uppercase tracking-wide text-suave">Valor do estoque (custo real)</div>
+          <div className="text-xs uppercase tracking-wide text-suave">Valor em estoque</div>
           <div className="mt-1 break-words font-titulo text-xl font-bold tabular text-dourado sm:text-2xl">{moeda(valorTotal)}</div>
-          <div className="text-xs text-suave">custo médio × saldo, todos os produtos</div>
+          <div className="text-xs text-suave">todos os produtos somados pelo custo</div>
         </div>
       </div>
 
